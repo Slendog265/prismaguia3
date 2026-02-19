@@ -6,7 +6,6 @@
 
 generator client {
   provider = "prisma-client-js"
- 
 }
 
 datasource db {
@@ -15,49 +14,46 @@ datasource db {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
- profile   Profile? 
+  id       Int    @id @default(autoincrement())
+  email    String @unique
+  password String
+  role     String @default("USER")
 
+  tenantId Int?
+  tenant   Tenant? @relation(fields: [tenantId], references: [id])
+
+  profile Profile?
 }
 
 model Profile {
-  id          Int      @id @default(autoincrement())
-  userId      Int      @unique
-  user        User     @relation(fields: [userId], references: [id])
+  id     Int  @id @default(autoincrement())
+  userId Int  @unique
+  user   User @relation(fields: [userId], references: [id])
 }
 
 model Tenant {
-  id        Int      @id @default(autoincrement())
-  user Usertenant[] //Lado "i"
-}
-
-model Usertenant {
-  id        Int      @id @default(autoincrement())
-  tenantId  Int
-  tenant    Tenant   @relation(fields: [tenantId], references: [id]) //Lado "m"
-  
+  id   Int    @id @default(autoincrement())
+  user User[] //Lado "i"
 }
 
 model post {
-  id        Int      @id @default(autoincrement())
- categories postcategory[]
+  id         Int            @id @default(autoincrement())
+  categories postcategory[]
 }
 
 model category {
-  id        Int      @id @default(autoincrement())
+  id    Int            @id @default(autoincrement())
   posts postcategory[]
 }
 
 model postcategory {
-  postid        Int  
-  categoryid    Int
- post    post   @relation(fields: [postid], references: [id]) 
- category category @relation(fields: [categoryid], references: [id])
- 
- @@id([postid, categoryid])
+  postid     Int
+  categoryid Int
+  post       post     @relation(fields: [postid], references: [id])
+  category   category @relation(fields: [categoryid], references: [id])
 
+  @@id([postid, categoryid])
 }
-
 
 enum role {
   USER

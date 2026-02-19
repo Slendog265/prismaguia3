@@ -9,6 +9,15 @@ async function bootstrap() {
   .setDescription('API para el proyecto Lerner')
   .setVersion('1.0')
   .addTag('lerner')
+  .addBearerAuth({
+    type: 'http',
+    scheme: 'bearer',
+    bearerFormat: 'JWT',
+    in: 'header',
+    name: 'Authorization',
+    description: 'Ingrese su token JWT en el formato: Bearer <token>'
+  })
+  .addSecurityRequirements('bearer')
   .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
